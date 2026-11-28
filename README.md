@@ -1,6 +1,6 @@
 # Enhanced Astronaut Complex (EAC)
 
-**Version 1.7.1 | HOTFIX for Assigned-tab visibility**
+**Version 1.8.0 | Honoring the Journey**
 
 Enhanced Astronaut Complex gives your Kerbals careers, not just crew assignments. It extends the stock Astronaut Complex with training, recruitment, aging, retirement, recovery leave, service history and optional practical graduation examinations. Build an experienced astronaut corps, manage availability between missions and preserve the history of your space program as generations of Kerbals come and go.
 
@@ -21,6 +21,19 @@ and training to exploration, retirement and remembrance.
 ▶ [Watch the official showcase on YouTube](https://youtu.be/t0nzpW_U4Pw)
 
 ---
+
+## What's new in 1.8.0 — Honoring the Journey
+
+EAC 1.7 brought the astronaut career lifecycle full circle. EAC 1.8 builds on that foundation with a more meaningful place to honor the Kerbals who served, a more flexible Hall of History and practical tools for managing mission records.
+
+- **Memorial Wall:** redesigned granite-style plaques, a default **Fallen in Service** view for K.I.A. and deaths on mission, and an **All** view for other deceased Kerbals, including those who died in retirement. Crew memorials bring confirmed participants and casualties of a mission together where reliable historical evidence exists.
+- **Music of remembrance:** optional ambient memorial music and a one-time rendition of *Taps* when deliberately selecting a fallen Kerbal. The ambient music resumes afterward. Music is off by default and has its own volume control.
+- **A more flexible Hall of History:** drag the lower-right corner to resize, use Maximize / Restore and retain local window preferences. Service Records filters now occupy a separate movable window, leaving more room for personnel records. Program First badges are larger and easier to read.
+- **Control your Mission Archive:** choose Prompt on recovery, Auto-archive or Do not archive. Exclude an individual recovery or remove an identifiable completed mission from the archive through Edit > Delete mission, with confirmation. These actions preserve underlying crew flight records, achievements and death information.
+- **Clearer retirement and Lost rosters:** deceased retirees remain in Retired, with age and retirement duration fixed at death. Retirement durations show years, days and hours. Lost is reserved for classified mission fatalities; legacy deaths of unknown cause remain remembered in Memorial > All. The Space Center roster uses compact wrapped rows and disabled Non-Recallable buttons where appropriate.
+- **Performance and maintainability:** cached mission views, timelines, memorial associations and GUI styles reduce repeated work; recovery exclusions use indexed vessel lookups. Native roster scrolling and diagnostic logging have been refined.
+
+The unified installation remains unchanged, including optional Contract Configurator integration. Back up the complete career folder before upgrading. See the [detailed change log](https://github.com/ItchyBrother/EAC/blob/main/CHANGE_LOG.md) for technical details and limitations.
 
 ## What's new in 1.7.1 — Assigned-tab visibility hotfix
 
@@ -44,11 +57,11 @@ EAC 1.7 completes and extends the career-history features introduced in 1.6, imp
 
 See the [detailed change log](https://github.com/ItchyBrother/EAC/blob/main/CHANGE_LOG.md) for the complete 1.7 release notes and earlier versions.
 
-## The future of EAC — Bringing the Journey Full Circle
+## The future of EAC — Honoring the Journey
 
-EAC 1.7 represents the culmination of the original vision for Enhanced Astronaut Complex: giving Kerbals meaningful careers, from recruitment and training through active service, recognition, retirement and remembrance.
+EAC 1.7 brought the original vision for Enhanced Astronaut Complex full circle: giving Kerbals meaningful careers, from recruitment and training through active service, recognition, retirement and remembrance. EAC 1.8 revisits the Hall of History to give that journey the recognition it deserves, while improving the everyday tools used to manage it.
 
-This release is intended to conclude EAC's major planned feature-development cycle. The emphasis moving forward will be on stability, performance, compatibility, save-game integrity and maintaining the functionality already available.
+With this release, the planned feature set is complete. The emphasis moving forward will be on stability, performance, compatibility, save-game integrity and maintaining the functionality already available.
 
 This does not mean EAC is being abandoned. Bug fixes, compatibility updates and necessary improvements may continue as issues are identified.
 
@@ -70,7 +83,7 @@ Much of what EAC has become is the result of community suggestions, bug reports,
 
 1. Exit KSP and back up the complete career folder for each save you intend to upgrade.
 2. Install [HarmonyKSP](https://github.com/KSPModdingLibs/HarmonyKSP), if not already installed.
-3. Download the EAC 1.7.1 unified release from [GitHub Releases](https://github.com/ItchyBrother/EAC/releases).
+3. Download the EAC 1.8.0 unified release from [GitHub Releases](https://github.com/ItchyBrother/EAC/releases).
 4. For an upgrade, follow the migration instructions below before installing the new package.
 5. Extract the supplied `GameData/EAC` folder into your KSP installation's `GameData` directory. Do not create a nested `GameData/GameData` directory.
 6. If you want graduation exams, install Contract Configurator as well. Review the EAC final exam setting after loading your career.
@@ -88,6 +101,9 @@ Kerbal Space Program/
         EAC.dll
       Config/
         ApplicantTraits.cfg
+      Audio/
+        Memorial.ogg
+        Taps.ogg
       Agencies/
       Contracts/
       Craft/
@@ -100,6 +116,10 @@ Kerbal Space Program/
       CHANGE_LOG.md
       LICENSE.md
 ```
+
+### Upgrading from EAC 1.7.x
+
+Back up the complete career folder and any custom configuration, then replace the installed EAC mod with the new unified package. Retain the matching `saves/<career>/EAC/` directory and its historical revisions and archive payloads. No manual career-data conversion is intended. EAC 1.8 adds mission recording preferences and recovery-exclusion records; do not assume that an older EAC version will honor these new settings if you downgrade. Keep a pre-upgrade backup.
 
 ### Upgrading from EAC 1.6.x or earlier
 
@@ -135,11 +155,13 @@ When Earn Your Stripes is not loaded, EAC can also offer new-game starting crew 
 
 Kerbals age using the active game's calendar where available. Retirement and mortality can be configured or disabled, and optional mission old-age death rules are available. Retirement removes personnel from the active assignment pool; eligible retirees can return through Recall, subject to EAC's rules and available capacity. Experience can decline during retirement, and permanent recall ineligibility is retained across reloads and archival.
 
+Retired Kerbals remain in the Retired roster after death, including cold-archived retirees. Their displayed age and time in retirement stop at death; they cannot be recalled. Retirement duration is displayed in years, days and hours using EAC's active calendar lengths. In the Space Center EAC interface, the Recall action is replaced by a disabled **Non-Recallable** button for permanently ineligible or archived personnel; normal funds and capacity requirements still apply.
+
 Default age settings are retirement minimum 37, retirement maximum 47, retired-death minimum 50 and maximum hire age 45 (configurable from 18 to 120).
 
 ### Astronaut Complex and crew management
 
-EAC extends the stock roster with retirement and historical status handling, assignment duration and appropriate availability filtering. Assigned, training, retired, Lost, frozen and recovering personnel are kept out of ordinary crew assignment where applicable. The Space Center R&R view shows internal EAC recovery leave and Crew R&R vacations; it is informational rather than a place to train or retire recovering crew.
+EAC extends the stock roster with retirement and historical status handling, assignment duration and appropriate availability filtering. Assigned, training, retired, Lost, frozen and recovering personnel are kept out of ordinary crew assignment where applicable. The Lost tab in both interfaces lists classified K.I.A. and Died on Mission cases, not deceased retirees or unconfirmed missing personnel. Stock-only deaths without reliable EAC classification remain in the Hall of History's All memorial view. Roster counts and scrolling follow the displayed categories. The Space Center R&R view shows internal EAC recovery leave and Crew R&R vacations; it is informational rather than a place to train or retire recovering crew.
 
 ### Crash recovery and rest
 
@@ -167,10 +189,32 @@ The Hall of History preserves the people and achievements of your space program:
 
 | View | Purpose |
 | --- | --- |
-| Memorial | Remember fallen Kerbals, including portraits when available. |
-| Milestones | Review program achievements and recognized firsts. |
-| Service Records | Explore individual career files, flight history, mission time and distinctions. Search, filter and sort flight-qualified Kerbals. |
-| Missions | Explore the Mission Archive, crew participation and chronological mission events. |
+| Memorial | Remember Fallen in Service by default, or select All to include other deceased personnel. View individual plaques, portraits when available, and evidence-supported crew memorials. |
+| Milestones | Review program achievements and recognized firsts with larger category badges and a featured detail badge. |
+| Service Records | Explore individual career files, flight history, mission time and distinctions. Search, filter and sort flight-qualified Kerbals using a separate movable filter window. |
+| Missions | Explore the Mission Archive, crew participation and chronological mission events; edit or exclude identifiable completed recoveries. |
+
+Resize the Hall by dragging its lower-right corner, or use **Maximize / Restore**. Window preferences are retained locally. Service Record filters remain applied when their separate window is closed.
+
+### Memorial Wall — Fallen in Service
+
+The default filter includes EAC-classified K.I.A. and Died on Mission entries, retaining their distinct cause labels. **All** includes other deceased personnel, including retirement deaths and legacy deaths of unknown cause. Crew memorials use recorded mission participants and confirmed casualty information; unknown outcomes are not invented. The memorial is not an accident-investigation system: EAC's K.I.A. classification does not establish the detailed physical cause of a stock death.
+
+Enable Memorial music in the Memorial view if desired (off by default). The original ambient track plays while the Memorial is visible. Deliberately selecting a fallen Kerbal plays *Taps* once, then the ambient track resumes. Refreshes and repeated selections do not restart the tribute. The music fades when leaving the Memorial or disabling playback, with a separate volume control.
+
+### Mission Archive and test flights
+
+In **Advanced Settings > Mission Archive**, choose one of three mutually exclusive modes:
+
+| Mode | Behavior |
+| --- | --- |
+| Prompt on recovery | Present the mission archive recovery card. |
+| Auto-archive | Record recoveries using default mission details. |
+| Do not archive | Pause new observed mission events and exclude recovered test flights from the Missions archive. |
+
+For test or debugging flights, select **Do not archive** before launch, apply the setting and leave it enabled until recovery. Re-enable the normal mode afterward. You can also select **Do not archive** on an individual recovery card. If a mission was archived by mistake, select its identifiable completed recovery in Missions, choose **Edit > Delete mission**, and confirm. For an uncrewed mission, select its observed Recovery entry where available. Ambiguous, unfinished and legacy missions without reliable recovery identity are protected from deletion.
+
+Exclusion hides the matching recovery and associated observed events from the Mission Archive using a save-local recovery marker rather than physically deleting the raw journal. It does not erase native flight/service records, stock achievements, Program First evidence, deaths or gameplay consequences such as experience and recovery leave. Separate legacy historical evidence may still appear. Loading a save from before an exclusion can restore that mission's previous visibility by design.
 
 Mission events such as orbital milestones, landings, EVAs and flag planting are recorded with event-time context when available. Program First recognition is attributed to identifiable participants, not an arbitrarily selected crew member. Service Records require confirmed flight evidence: hiring or classroom training alone does not create a flight-qualified record. This does not erase the Kerbal's underlying lifecycle information.
 
@@ -205,7 +249,7 @@ Laboratory assistants and designated exam passengers created by EAC are temporar
 
 Open **Space Center > Settings > Difficulty Options > EAC** for the basic configuration. The EAC Space Center window provides **Advanced Settings** for detailed options.
 
-Settings include training duration and costs, age and retirement rules, recovery leave, starting crew options, crew advice, veteran/suit/Badass behavior, notifications, final exams when available, external data storage, cold roster archival and diagnostic logging. Settings persist with the career.
+Settings include training duration and costs, age and retirement rules, recovery leave, starting crew options, crew advice, veteran/suit/Badass behavior, notifications, mission archive recording mode, final exams when available, external data storage, cold roster archival and diagnostic logging. Settings persist with the career.
 
 ## Save data, backup and recovery
 
@@ -224,7 +268,7 @@ saves/<career>/
     HallPortraits/
 ```
 
-Cold archiving is intended for permanently Lost and non-recallable retired Kerbals. Recallable retirees and protected personnel (including crew in active vessels or contracts, DeepFreeze crew and vacationing crew) remain in the stock roster. Archived entries can be viewed in the appropriate Retired or Lost lists without becoming available for ordinary crew assignment.
+Cold archiving is intended for permanently Lost and non-recallable retired Kerbals. Recallable retirees and protected personnel (including crew in active vessels or contracts, DeepFreeze crew and vacationing crew) remain in the stock roster. Archived entries are presented according to the same lifecycle rules as live records: deceased retirees remain in Retired, and Lost shows classified mission fatalities. Legacy deaths of unknown cause remain in Memorial > All. The underlying archive storage classifications are not changed by these presentation rules, and archived personnel do not become available for ordinary crew assignment.
 
 EAC 1.7 uses save-specific archive membership and immutable payload versions, with identity and lifecycle checks during loading. Older snapshots are protected from later retirement or death states. The previous legacy archive migration remains supported. Disabling cold archival is intended to restore verified archived Kerbals to the stock roster through a normal save. Archive payloads may remain as safety copies for older saves; do not manually prune them.
 
@@ -273,7 +317,7 @@ Open an [issue on GitHub](https://github.com/ItchyBrother/EAC/issues) with the E
 
 ## Development and distribution
 
-EAC 1.7 consolidates the core and embedded Contract Configurator integration into a single DLL and one distribution package. Development build artifacts, standalone bridge binaries and obsolete companion-package content should not be distributed. Release packaging includes the required examination assets, configuration, documentation, version metadata and a SHA-256 checksum for the ZIP.
+Since EAC 1.7, the core and embedded Contract Configurator integration have been distributed as a single DLL and one package. Development build artifacts, standalone bridge binaries and obsolete companion-package content should not be distributed. The release package includes the required examination assets, configuration, Hall of History artwork, `Audio/Memorial.ogg`, `Audio/Taps.ogg`, documentation and version metadata. A SHA-256 checksum accompanies the ZIP.
 
 Development history: [#50](https://github.com/ItchyBrother/EAC/issues/50), [#53](https://github.com/ItchyBrother/EAC/issues/53), [#57](https://github.com/ItchyBrother/EAC/issues/57), [#58](https://github.com/ItchyBrother/EAC/issues/58), [#59](https://github.com/ItchyBrother/EAC/issues/59), [#60](https://github.com/ItchyBrother/EAC/issues/60), [#61](https://github.com/ItchyBrother/EAC/issues/61).
 
@@ -313,8 +357,11 @@ Copyright © 2026 ItchyBrother. All Rights Reserved except as expressly licensed
 - Thanks to linuxgurugamer, whose work indirectly inspired parts of EAC's crew-management direction.
 - Thanks to severedsolo for the Earn Your Stripes and FlightTracker mods, which EAC can integrate with when present.
 - Thanks to JPLRepo / DeepFreeze Continued maintainers for the DeepFreeze ecosystem that EAC can detect and respect when present.
+- Memorial audio: original synthesized ambient instrumental and a newly synthesized rendition of the traditional public-domain bugle call *Taps*, based on the [U.S. Air Force Band's Twenty Bugle Calls](https://www.music.af.mil/Portals/33/Bands/USAF%20Band/PDFs/Twenty%20Bugle%20Calls.pdf), printed page 9. No third-party audio recording is used.
 
 ## AI-assisted development disclosure
+
+The new memorial audio assets were also created with AI-assisted procedural synthesis.
 
 Artificial intelligence (AI) tools were used during the development of EAC to assist with code review, validation, test planning, analysis of diagnostic logs and selected code refactoring. AI tools were also used to create some of the images used in EAC. AI was used as a development and creative aid, not as a substitute for developer review or hands-on testing or coding.
 

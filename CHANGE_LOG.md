@@ -1,6 +1,49 @@
 # Enhanced Astronaut Complex (EAC)
 # Change Log
 
+### EAC v1.8.0 — Honoring the Journey for KSP >= 1.12.x
+
+EAC 1.8 revisits the Hall of History and the everyday crew-management experience, building on the unified 1.7 release and retaining the 1.7.1 Assigned-tab correction. This release focuses on remembrance, usability, mission recording control and maintainability rather than a new gameplay or graduation system.
+
+#### Hall of History and remembrance
+
+- Redesigned memorial plaques with dark granite-style presentation, subdued citation text and wrapping details.
+- Default **Fallen in Service** filter includes EAC-classified K.I.A. and Died on Mission entries while retaining their individual cause labels. **All** includes other deceased personnel, including deaths in retirement and stock-only deaths with unknown cause. No historical death classification is invented.
+- Added evidence-supported crew memorials showing recorded mission participants and casualty associations; uncertain outcomes remain uncertain.
+- Added lower-right resize handle, maximize/restore and remembered local window preferences. Moved Service Records filtering to a separate movable window; filters remain active when closed.
+- Added optional memorial ambience with independent volume and fade behavior. Selecting a fallen Kerbal deliberately plays a synthesized rendition of *Taps* once, then resumes ambience. Automatic selection, refresh and repeat clicks do not restart the tribute; playback stops when leaving the Memorial. Music defaults to off. Both audio files are included in the intended distribution; no third-party recording is used.
+- Enlarged existing Program First badge slots from 66 to 96 GUI units in the Milestone list and from 74 to 128 in selected details. Increased card space, moved View/Selected below the badge and enabled wrapping of long labels and detail titles. Existing artwork, category mapping, aspect ratio and texture caching remain unchanged.
+
+#### Astronaut Complex and Space Center roster consistency
+
+- Deceased retirees remain in Retired, including cold-archived entries; age and time retired freeze at death. Recall is permanently unavailable. Retirement duration is expressed in years, days and hours using EAC calendar lengths.
+- Lost now contains classified mission fatalities (K.I.A. and Died on Mission) only. Unconfirmed missing personnel and stock-only deaths without reliable cause classification are not presented as mission fatalities. Legacy deceased records remain in Memorial > All; the underlying cold archive membership and lifecycle data are preserved.
+- Corrected misleading AVAILABLE labels for dead personnel and aligned retirement status, age and duration across both interfaces. Recall is revalidated when requested, with existing eligibility, funds and capacity restrictions retained.
+- Improved Space Center roster wrapping and action column sizing; removed repetitive recall eligibility text from Retired rows and added a disabled Non-Recallable button for permanently ineligible and archived personnel.
+- Fixed overflowing native Retired roster scrolling using guarded ScrollRect binding and restoration; improved Applicants panel layout refresh. Retained the 1.7.1 Assigned-tab visibility correction and existing duplicate-row and tooltip protections.
+
+#### Mission Archive controls and recovery exclusion
+
+- Added three mutually exclusive radio-button modes in Advanced Settings: Prompt on recovery, Auto-archive and Do not archive. The normal default remains Prompt on recovery. Settings are career-specific and applied through the existing settings workflow.
+- Do not archive pauses newly observed mission events and excludes recovered test flights. Select before launch and retain the setting until recovery; resume normal recording afterward. Added an individual Do not archive option to both the stock recovery Archive page and EAC's fallback recovery prompt.
+- Added Edit > Delete mission with confirmation for identifiable completed recoveries, including eligible uncrewed Recovery entries. Unfinished, ambiguous and legacy entries without reliable recovery identity are protected.
+- Exclusion is save-local and identifies the recovery cycle using vessel identity and recovery time; it is not a blanket vessel blacklist. Previously observed raw events remain internally available and are excluded from the archive projection. Legacy stock historical evidence may remain visible separately.
+- Native crew flight and service records, stock accomplishments, death information, Program First evidence and ordinary gameplay consequences remain intact. Loading an earlier save restores the earlier exclusion state. No manual save migration is intended; retain a complete pre-upgrade backup and do not assume older EAC versions will honor the new preferences or markers.
+
+#### Performance, diagnostics and source organization
+
+- Cached sorted and filtered mission lists and visible selection keys, recovered crew indexes, observed crew status and chronological timeline events per vessel. Cache invalidation follows data refresh, filter changes and save scope.
+- Cached Fallen in Service entries and crew memorial associations; indexed recovery/exclusion boundaries by vessel GUID while preserving prior event-order and comparison behavior.
+- Reused Space Center word-wrap GUI styles and avoided redundant inactive audio operations. Reduced repetitive healthy-row TooltipDiag output while retaining pass summaries and failure diagnostics. Added Debug-only MissionViewCache rebuild diagnostics.
+- Extracted Hall of History Memorial, Audio and Layout responsibilities into partial-class source files. Preserved the existing window class and updated explicit project compile references.
+- No broad refactoring of external persistence, graduation exams, recovery coordination or recall eligibility policy. Performance improvements target repeated GUI work; actual gains depend on career size, scene and mod configuration.
+
+#### Development validation and compatibility
+
+- Development testing on KSP 1.12.5 covered the Hall of History, memorial music and tribute playback, mission editing/exclusion and save/reload, roster consistency, scrolling, retirement, quickload, career switching, sorting and filtering, and visual scaling. TC2, TC3 and TC4a passed their reported functional checklists; TC4's full recording-mode retest and external data/cold archive qualification were carried forward to final release qualification.
+- A historical external revision was reported missing during TC2 cleanup; protective cleanup suspension was observed. The warning was not repeated in the subsequent TC3 log, but that alone does not establish recovery of the missing revision. Preserve backups and investigate missing data rather than deleting references or disabling safety checks.
+- The unified EAC package is retained; HarmonyKSP is required and Contract Configurator remains optional. Both memorial audio assets and existing examination assets must be included in release packaging. Back up the complete career folder, including its EAC subdirectory, before upgrading.
+
 ### 2026-1125: EAC v1.7.1 — Astronaut Complex Assigned-tab Visibility Hotfix for KSP >= 1.12.x
 
 This focused maintenance release corrects a post-release regression in EAC 1.7.0. The stock Astronaut Complex could show the correct Assigned count but no crew rows, while EAC's Space Center Assigned view still listed those Kerbals. The affected crew and their assignments remained intact.
