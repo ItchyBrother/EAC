@@ -1,6 +1,30 @@
 # Enhanced Astronaut Complex (EAC)
 # Change Log
 
+### 2026-1230: EAC v1.8.1 — Legacy Bridge Performance Hotfix for KSP >= 1.12.x
+
+This maintenance release resolves [Issue #63](https://github.com/ItchyBrother/EAC/issues/63), a community-reported flight performance problem caused by repeated legacy Contract Configurator bridge detection.
+
+#### Performance and legacy bridge safety
+
+- Replaced repeated assembly discovery in the legacy bridge safety check with a cached detection result. Discovery is performed initially and refreshed when a possible bridge assembly loads, rather than scanning loaded assemblies every frame in Flight or at the Space Center.
+- Assembly-load notifications invalidate the cached result; classification is deferred to a safe read. The exact assembly loaded from EAC's embedded resource is explicitly registered as EAC-owned, avoiding false legacy detections during Mono's assembly-load notification.
+- Genuine standalone legacy bridges remain blocked, including a separately loaded assembly with the same name. Retained the existing safety warning, startup suppression and read-only scenario preservation. Detection diagnostics identify an actual conflicting bridge.
+- No intended changes to mission recording, scheduled flight saves, external data or cold archive cleanup, graduation exam rules or career save formats.
+
+#### Validation
+
+- All seven automated Issue #63 bridge monitor scenarios passed on Windows .NET Framework, including preloaded, late-loaded, background-loaded and EAC-owned bridge identity cases.
+- Maintainer testing confirmed normal KSP startup, embedded Contract Configurator activation and normal flight operation. The genuine legacy DLL rejection test and normal operation after removing the conflicting DLL and restarting KSP also passed.
+- Independent testing by the original reporter confirmed the fix on the affected installation. In the supplied profiler reports, average legacy bridge safety execution fell from 0.751–0.878 ms in 1.8.0 to 0.001 ms in the 1.8.1 test build; the worst recorded peak fell from 188.574 ms to 0.046 ms (approximately 99.98% lower).
+- The reporter's logs confirmed embedded bridge activation and successful loading of 120 Kerbal records, with no EAC-attributable exceptions identified. Profiler measurements describe the tested installation, not guaranteed frame rates or the elimination of unrelated stutter.
+
+#### Packaging and compatibility
+
+- Version metadata updated to 1.8.1. The single-DLL unified package is retained; HarmonyKSP is required and Contract Configurator remains optional.
+- Fully exit KSP before upgrading, remove any obsolete standalone EAC_CCBridge.dll from GameData and restart KSP after installing the update. No new save migration or career repair is intended. Back up the complete career folder, including its EAC subdirectory, as usual.
+- Thanks to dave1904 for identifying the performance problem, contributing a potential solution and independently testing the revised build.
+
 ### EAC v1.8.0 — Honoring the Journey for KSP >= 1.12.x
 
 EAC 1.8 revisits the Hall of History and the everyday crew-management experience, building on the unified 1.7 release and retaining the 1.7.1 Assigned-tab correction. This release focuses on remembrance, usability, mission recording control and maintainability rather than a new gameplay or graduation system.

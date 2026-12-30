@@ -1,6 +1,6 @@
 # Enhanced Astronaut Complex (EAC)
 
-**Version 1.8.0 | Honoring the Journey**
+**Version 1.8.1 | Honoring the Journey — Legacy Bridge Performance Hotfix**
 
 Enhanced Astronaut Complex gives your Kerbals careers, not just crew assignments. It extends the stock Astronaut Complex with training, recruitment, aging, retirement, recovery leave, service history and optional practical graduation examinations. Build an experienced astronaut corps, manage availability between missions and preserve the history of your space program as generations of Kerbals come and go.
 
@@ -21,6 +21,18 @@ and training to exploration, retirement and remembrance.
 ▶ [Watch the official showcase on YouTube](https://youtu.be/t0nzpW_U4Pw)
 
 ---
+
+## What's new in 1.8.1 — Legacy bridge performance hotfix
+
+This focused maintenance update addresses [GitHub Issue #63](https://github.com/ItchyBrother/EAC/issues/63), a community-reported performance problem caused by repeated checks for the obsolete standalone Contract Configurator bridge during flight.
+
+- **Reduced flight overhead:** legacy bridge detection now uses a cached result and refreshes when a possible bridge assembly loads, rather than repeatedly scanning loaded assemblies every frame.
+- **Preserved safety:** EAC explicitly recognizes its own embedded bridge without mistaking it for an obsolete standalone copy. Genuine legacy bridge conflicts still trigger the protective warning and disable EAC.
+- **Verified fix:** all seven automated bridge monitor scenarios passed, as did the maintainer's in-game legacy DLL rejection and recovery tests. The original reporter independently confirmed the performance improvement: the worst recorded bridge-check peak fell from 188.574 ms to 0.046 ms, approximately 99.98% lower on the tested installation.
+
+The unified single-DLL installation remains unchanged. No new save migration or career repair is intended. Fully exit KSP before upgrading and restart after installing the updated package. Back up the complete career folder as usual. These profiler measurements are specific to the tested installation and do not guarantee overall frame rates.
+
+Thank you to dave1904 for identifying the issue, contributing a potential solution and testing the revised build.
 
 ## What's new in 1.8.0 — Honoring the Journey
 
@@ -83,7 +95,7 @@ Much of what EAC has become is the result of community suggestions, bug reports,
 
 1. Exit KSP and back up the complete career folder for each save you intend to upgrade.
 2. Install [HarmonyKSP](https://github.com/KSPModdingLibs/HarmonyKSP), if not already installed.
-3. Download the EAC 1.8.0 unified release from [GitHub Releases](https://github.com/ItchyBrother/EAC/releases).
+3. Download the EAC 1.8.1 unified release from [GitHub Releases](https://github.com/ItchyBrother/EAC/releases).
 4. For an upgrade, follow the migration instructions below before installing the new package.
 5. Extract the supplied `GameData/EAC` folder into your KSP installation's `GameData` directory. Do not create a nested `GameData/GameData` directory.
 6. If you want graduation exams, install Contract Configurator as well. Review the EAC final exam setting after loading your career.
@@ -117,9 +129,9 @@ Kerbal Space Program/
       LICENSE.md
 ```
 
-### Upgrading from EAC 1.7.x
+### Upgrading from EAC 1.7.x or 1.8.0
 
-Back up the complete career folder and any custom configuration, then replace the installed EAC mod with the new unified package. Retain the matching `saves/<career>/EAC/` directory and its historical revisions and archive payloads. No manual career-data conversion is intended. EAC 1.8 adds mission recording preferences and recovery-exclusion records; do not assume that an older EAC version will honor these new settings if you downgrade. Keep a pre-upgrade backup.
+Back up the complete career folder and any custom configuration, then replace the installed EAC mod with the new unified package. Verify that no obsolete standalone `EAC_CCBridge.dll` remains anywhere in `GameData` and keep binary backups outside `GameData`. Retain the matching `saves/<career>/EAC/` directory and its historical revisions and archive payloads. No manual career-data conversion is intended. EAC 1.8 adds mission recording preferences and recovery-exclusion records; do not assume that an older EAC version will honor these new settings if you downgrade. Keep a pre-upgrade backup.
 
 ### Upgrading from EAC 1.6.x or earlier
 
@@ -127,7 +139,7 @@ Back up the complete career folder and any custom configuration, then replace th
 
 - Back up the entire `saves/<career>/` directory, especially its `EAC/` subdirectory. Back up any custom EAC configuration or contract edits separately.
 - For manual installations, move the old `GameData/EAC` installation outside `GameData` and install the new unified package in its place. Reapply compatible customizations selectively; do not copy old DLLs or outdated examination contracts back into the new installation.
-- Ensure neither `EAC_CCBridge.dll` nor `EAC_CCBridge.dll.disabled` remains in the installed EAC folder. Do not rename the old bridge to reactivate it. A safety check protects against conflicts if a legacy bridge is detected.
+- Ensure neither `EAC_CCBridge.dll` nor `EAC_CCBridge.dll.disabled` remains in the installed EAC folder. Do not rename the old bridge to reactivate it. Check all of GameData for obsolete standalone EAC_CCBridge.dll copies or backups; keep any backups outside GameData. A safety check protects against conflicts if a legacy bridge is detected.
 - If possible, complete or resolve active graduation contracts before upgrading, and keep a pre-upgrade backup of careers with examinations in progress.
 - Do **not** remove `saves/<career>/EAC/` as part of a mod upgrade. That folder can contain the authoritative history and archived roster of your career.
 
@@ -319,7 +331,15 @@ Open an [issue on GitHub](https://github.com/ItchyBrother/EAC/issues) with the E
 
 Since EAC 1.7, the core and embedded Contract Configurator integration have been distributed as a single DLL and one package. Development build artifacts, standalone bridge binaries and obsolete companion-package content should not be distributed. The release package includes the required examination assets, configuration, Hall of History artwork, `Audio/Memorial.ogg`, `Audio/Taps.ogg`, documentation and version metadata. A SHA-256 checksum accompanies the ZIP.
 
-Development history: [#50](https://github.com/ItchyBrother/EAC/issues/50), [#53](https://github.com/ItchyBrother/EAC/issues/53), [#57](https://github.com/ItchyBrother/EAC/issues/57), [#58](https://github.com/ItchyBrother/EAC/issues/58), [#59](https://github.com/ItchyBrother/EAC/issues/59), [#60](https://github.com/ItchyBrother/EAC/issues/60), [#61](https://github.com/ItchyBrother/EAC/issues/61).
+The Issue #63 regression harness can be run from the source repository after building the single DLL. In Windows PowerShell, from the EAC project root:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\Tests\Issue63\Run-BridgeMonitorTests.ps1" -EacDll ".\bin\Debug\EAC.dll"
+```
+
+The seven monitor-level tests complement, rather than replace, in-game KSP/Mono testing. Test sources and build tooling belong in the source repository, not in the player-facing GameData package.
+
+Development history: [#50](https://github.com/ItchyBrother/EAC/issues/50), [#53](https://github.com/ItchyBrother/EAC/issues/53), [#57](https://github.com/ItchyBrother/EAC/issues/57), [#58](https://github.com/ItchyBrother/EAC/issues/58), [#59](https://github.com/ItchyBrother/EAC/issues/59), [#60](https://github.com/ItchyBrother/EAC/issues/60), [#61](https://github.com/ItchyBrother/EAC/issues/61), [#63](https://github.com/ItchyBrother/EAC/issues/63).
 
 ## License
 
@@ -345,16 +365,24 @@ By downloading or using this mod, you agree that:
 - if you share the mod, you must give appropriate credit to the original author, provide a link to the license, and indicate if any changes were made,
 - you may not remove or alter copyright or license information.
 
-Copyright © 2026 ItchyBrother. All Rights Reserved except as expressly licensed above.
+Copyright © 2026-2027 ItchyBrother. All Rights Reserved except as expressly licensed above.
 
 ## Credits
 
 - Kerbal Space Program by Squad / Private Division.
 - Thanks to the KSP modding community.
-- Thanks to KSP forum user edgomes27, John Marley, Chaotic Protocol and green_stalk for beta testing EAC.
+- Thanks to KSP forum user edgomes27, John Marley, Chaotic Protocol, green_stalk, and dave1904 for testing EAC.
 - Thanks to the HarmonyKSP maintainers and the Harmony project for the Harmony library used by EAC.
 - Thanks to the Kerbal Changelog maintainers and contributors for the in-game changelog utility.
 - Thanks to linuxgurugamer, whose work indirectly inspired parts of EAC's crew-management direction.
 - Thanks to severedsolo for the Earn Your Stripes and FlightTracker mods, which EAC can integrate with when present.
 - Thanks to JPLRepo / DeepFreeze Continued maintainers for the DeepFreeze ecosystem that EAC can detect and respect when present.
 - Memorial audio: original synthesized ambient instrumental and a newly synthesized rendition of the traditional public-domain bugle call *Taps*, based on the [U.S. Air Force Band's Twenty Bugle Calls](https://www.music.af.mil/Portals/33/Bands/USAF%20Band/PDFs/Twenty%20Bugle%20Calls.pdf), printed page 9. No third-party audio recording is used.
+
+## AI-assisted development disclosure
+
+The new memorial audio assets were also created with AI-assisted procedural synthesis.
+
+Artificial intelligence (AI) tools were used during the development of EAC to assist with code review, validation, test planning, analysis of diagnostic logs and selected code refactoring. AI tools were also used to create some of the images used in EAC. AI was used as a development and creative aid, not as a substitute for developer review or hands-on testing or coding.
+
+All code included in EAC, including AI-assisted changes, was personally reviewed, verified and tested by me, ItchyBrother, the author and maintainer of EAC. Final design decisions, acceptance of code changes and responsibility for the release remain with me. Known limitations and areas requiring further gameplay testing are documented above.
